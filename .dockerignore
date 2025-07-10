@@ -1,0 +1,8 @@
+
+bin
+.coverage.yaml
+.dockerignore
+Dockerfile
+go-in-go.service
+Makefile
+README.md

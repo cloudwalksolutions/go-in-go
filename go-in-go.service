@@ -1,0 +1,16 @@
+[Unit]
+Description=Go in Go Server Container
+Requires=docker.service
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+User=admin
+Group=docker
+ExecStartPre=/usr/bin/docker rm -f go-in-go-server
+ExecStart=/usr/bin/docker run --name go-in-go-server -p 8000:8000 -p 8080:8080 go-in-go-server:latest
+ExecStop=/usr/bin/docker stop go-in-go-server
+ExecStopPost=/usr/bin/docker rm -f go-in-go-server
+
+[Install]
+WantedBy=multi-user.target

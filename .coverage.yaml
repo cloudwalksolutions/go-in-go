@@ -1,0 +1,15 @@
+profile: cover.out
+
+local-prefix: "github.com/theboarderline/operators/src/golang/games/go-in-go"
+
+threshold:
+  file: 100
+  package: 100
+  total: 100
+
+exclude:
+  paths:
+    - main.go
+    - src/pkg
+    - src/server
+    - src/game/client
